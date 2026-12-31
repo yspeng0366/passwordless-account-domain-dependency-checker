@@ -1,0 +1,15 @@
+# Example only: every value below is illustrative, not a real deployment.
+# The checker is a pure function; this file documents the evidence shape
+# a caller would assemble before asking for a verdict.
+evidence:
+  checked_at: "2030-08-01T00:00:00+00:00"             # example timestamp, offset required
+  domain_expires_at: "2031-01-01T00:00:00+00:00"      # example timestamp, offset required
+  renewal_window_opens_at: "2030-07-01T00:00:00+00:00"  # example timestamp, offset required
+  passwordless_account_count: 7                       # example count of dependent accounts
+  has_password_fallback: false                        # example: no password fallback
+  risk_horizon_days: 30                               # example risk horizon in days
+# Verdict sketch (example values): window open + expiry beyond the
+# example 30-day horizon -> renewal_window_open; expiry inside the
+# horizon -> expiry_risk_accounts_at_stake; expiry reached ->
+# already_expired_accounts_lost; fallback true -> has_password_fallback;
+# anything missing or malformed -> insufficient_evidence, never safe.
